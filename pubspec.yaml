@@ -1,0 +1,27 @@
+name: pujasetu1
+description: A Hindu-themed Pandit–Client appointment booking app with dummy backend-ready architecture.
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  go_router: ^14.1.4
+  flutter_riverpod: ^2.5.1
+  google_fonts: ^6.2.1
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  assets:
+    - assets/images/hindu_background.jpg  # यहाँ चेक करें कि 'assets' दो बार तो नहीं है
+  uses-material-design: true
