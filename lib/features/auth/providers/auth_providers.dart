@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../models/app_user.dart';
 import '../../../models/user_role.dart';
 import '../../../services/auth_service.dart';
+import '../../../features/auth/presentation/role_selection_screen.dart';
 
 final authServiceProvider = Provider<AuthService>((ref) {
   return AuthService();

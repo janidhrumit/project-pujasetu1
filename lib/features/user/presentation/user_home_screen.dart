@@ -48,7 +48,7 @@ class UserHomeScreen extends ConsumerWidget {
               Text(
                 'What would you like to book today?',
                 style: textTheme.bodyMedium?.copyWith(
-                  color: Colors.white70,
+                  color: AppColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 20),
@@ -165,7 +165,7 @@ class _CategoryRow extends StatelessWidget {
                   cat['label'] as String,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.white,
+                        color: AppColors.textSecondary,
                         fontWeight: FontWeight.w600,
                       ),
                 ),
@@ -221,7 +221,7 @@ class _PanditCard extends StatelessWidget {
             ),
             child: const Icon(
               Icons.self_improvement,
-              color: Colors.white,
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(width: 12),
@@ -239,7 +239,7 @@ class _PanditCard extends StatelessWidget {
                 Text(
                   tag,
                   style: textTheme.bodySmall?.copyWith(
-                    color: Colors.white70,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -254,4 +254,6 @@ class _PanditCard extends StatelessWidget {
     );
   }
 }
+
+
 

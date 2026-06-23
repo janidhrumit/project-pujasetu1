@@ -44,7 +44,7 @@ class PanditDashboardScreen extends ConsumerWidget {
               Text(
                 'Here is a quick overview of your bookings.',
                 style: textTheme.bodyMedium?.copyWith(
-                  color: Colors.white70,
+                  color: AppColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 20),
@@ -174,7 +174,7 @@ class _SummaryCard extends StatelessWidget {
             Text(
               title,
               style: textTheme.bodySmall?.copyWith(
-                color: Colors.white70,
+                color: AppColors.textSecondary,
               ),
             ),
           ],

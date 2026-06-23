@@ -102,7 +102,7 @@ class _SplashScreenState extends State<SplashScreen>
               Text(
                 'Connecting devotees with trusted Pandit Ji',
                 style: textTheme.bodyMedium?.copyWith(
-                  color: Colors.white70,
+                  color: AppColors.textSecondary,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -122,3 +122,4 @@ class _SplashScreenState extends State<SplashScreen>
     );
   }
 }
+

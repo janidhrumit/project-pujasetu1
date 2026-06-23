@@ -47,14 +47,14 @@ class AdminPanelScreen extends ConsumerWidget {
                     Text(
                       'Total bookings (runtime): ${bookings.length}',
                       style: textTheme.bodyMedium?.copyWith(
-                        color: Colors.white70,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       'Note: This is a placeholder admin screen. Replace with real admin auth + APIs later.',
                       style: textTheme.bodySmall?.copyWith(
-                        color: Colors.white60,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ],
@@ -95,7 +95,7 @@ class AdminPanelScreen extends ConsumerWidget {
                                 ),
                                 child: const Icon(
                                   Icons.self_improvement,
-                                  color: Colors.white,
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -113,7 +113,7 @@ class AdminPanelScreen extends ConsumerWidget {
                                     Text(
                                       p.services.join(' • '),
                                       style: textTheme.bodySmall?.copyWith(
-                                        color: Colors.white70,
+                                        color: AppColors.textSecondary,
                                       ),
                                     ),
                                   ],
@@ -122,7 +122,7 @@ class AdminPanelScreen extends ConsumerWidget {
                               Text(
                                 p.id,
                                 style: textTheme.bodySmall?.copyWith(
-                                  color: Colors.white60,
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
                             ],
@@ -149,4 +149,6 @@ class AdminPanelScreen extends ConsumerWidget {
     );
   }
 }
+
+
 

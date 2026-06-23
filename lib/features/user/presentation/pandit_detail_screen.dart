@@ -55,7 +55,7 @@ class PanditDetailScreen extends ConsumerWidget {
                         ),
                         child: const Icon(
                           Icons.self_improvement,
-                          color: Colors.white,
+                          color: AppColors.textSecondary,
                           size: 56,
                         ),
                       );
@@ -77,7 +77,7 @@ class PanditDetailScreen extends ConsumerWidget {
                 child: Text(
                   pandit.tags.join(' • '),
                   style: textTheme.bodySmall?.copyWith(
-                    color: Colors.white70,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -106,7 +106,7 @@ class PanditDetailScreen extends ConsumerWidget {
                 child: Text(
                   pandit.bio,
                   style: textTheme.bodyMedium?.copyWith(
-                    color: Colors.white70,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -165,7 +165,7 @@ class PanditDetailScreen extends ConsumerWidget {
                           child: Text(
                             s,
                             style: textTheme.bodySmall?.copyWith(
-                              color: Colors.white,
+                              color: AppColors.textSecondary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -239,4 +239,6 @@ class _SectionCard extends StatelessWidget {
     );
   }
 }
+
+
 

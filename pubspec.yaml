@@ -22,6 +22,7 @@ dev_dependencies:
   flutter_lints: ^4.0.0
 
 flutter:
+  uses-material-design: true
   assets:
     - assets/images/hindu_background.jpg  # यहाँ चेक करें कि 'assets' दो बार तो नहीं है
-  uses-material-design: true
+

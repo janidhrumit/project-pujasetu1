@@ -152,7 +152,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   Text(
                     subtitle,
                     style: textTheme.bodyMedium?.copyWith(
-                      color: Colors.white70,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -203,7 +203,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           child: Text(
                             'Pandit: pandit@test.com / 123456\nUser: user@test.com / 123456',
                             style: textTheme.bodySmall?.copyWith(
-                              color: Colors.white60,
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ),
@@ -235,3 +235,4 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 }
+

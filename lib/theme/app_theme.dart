@@ -9,15 +9,16 @@ class AppColors {
   static const deepRed = Color(0xFF8B1A1A);
   static const deepMaroon = Color(0xFF800000);
 
+
   // Backgrounds
   static const backgroundDark = Color(0xFF1A0F0A);
   static const cardDark = Color(0xFF26140E);
+  // static const backgroundDark = Colors.white70;
 
   // Text colors
-  static const textPrimary = Colors.white;
-  static const textSecondary = Colors.white;
-  static const textHint = Colors.white;
-
+  static const textPrimary = Colors.white70;
+  static const textSecondary = Colors.white70;
+  static const textHint = Colors.white60;
 
   // Dashboard specific
   static const dashboardNumber = gold;
@@ -32,20 +33,20 @@ ThemeData buildAppTheme() {
     headlineSmall: GoogleFonts.manrope(
       fontSize: 26,
       fontWeight: FontWeight.w700,
-      color: AppColors.dashboardNumber,
+      color: AppColors.textSecondary,
     ),
     titleMedium: GoogleFonts.manrope(
       fontSize: 18,
       fontWeight: FontWeight.w600,
-      color: AppColors.saffron,
+      color: AppColors.textSecondary,
     ),
     bodyMedium: GoogleFonts.manrope(
       fontSize: 14,
-      color: AppColors.textPrimary,
+      color: AppColors.textSecondary,
     ),
     bodySmall: GoogleFonts.manrope(
       fontSize: 12,
-      color: AppColors.dashboardLabel,
+      color: AppColors.textSecondary,
     ),
   );
 

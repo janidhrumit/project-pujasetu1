@@ -27,7 +27,7 @@ class MyBookingsScreen extends ConsumerWidget {
                 child: Text(
                   'No bookings yet.\nStart your spiritual journey now.',
                   style: textTheme.bodyMedium?.copyWith(
-                    color: Colors.white70,
+                    color: AppColors.textSecondary,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -117,14 +117,14 @@ class _BookingCard extends StatelessWidget {
           Text(
             '${booking.dateTime.day}/${booking.dateTime.month}/${booking.dateTime.year} • ${booking.dateTime.hour.toString().padLeft(2, '0')}:${booking.dateTime.minute.toString().padLeft(2, '0')}',
             style: textTheme.bodySmall?.copyWith(
-              color: Colors.white70,
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             booking.address,
             style: textTheme.bodySmall?.copyWith(
-              color: Colors.white70,
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -132,4 +132,5 @@ class _BookingCard extends StatelessWidget {
     );
   }
 }
+
 

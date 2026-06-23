@@ -29,7 +29,7 @@ class RoleSelectionScreen extends ConsumerWidget {
           title: const Text('Choose Role'),
 
           // backgroundColor: Colors.transparent,
-          backgroundColor: Colors.white60,
+          backgroundColor: AppColors.textSecondary,
 
         ),
         body: Padding(
@@ -42,7 +42,7 @@ class RoleSelectionScreen extends ConsumerWidget {
 
                 style: textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: AppColors.textSecondary,
                 ),
               ),
 
@@ -50,7 +50,7 @@ class RoleSelectionScreen extends ConsumerWidget {
               Text(
                 'Please tell us who you are to begin your spiritual journey.',
                 style: textTheme.bodyMedium?.copyWith(
-                  color: Colors.white70,
+                  color: AppColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 32),
@@ -139,7 +139,7 @@ class _RoleCard extends StatelessWidget {
                 color: Colors.white.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(18),
               ),
-              child: Icon(icon, color: Colors.white, size: 30),
+              child: Icon(icon, color: AppColors.textSecondary, size: 30),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -150,14 +150,14 @@ class _RoleCard extends StatelessWidget {
                     title,
                     style: textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     subtitle,
                     style: textTheme.bodyMedium?.copyWith(
-                      color: Colors.white70,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -165,7 +165,7 @@ class _RoleCard extends StatelessWidget {
             ),
             const Icon(
               Icons.arrow_forward_ios_rounded,
-              color: Colors.white70,
+              color: AppColors.textSecondary,
               size: 20,
             ),
           ],
@@ -174,4 +174,5 @@ class _RoleCard extends StatelessWidget {
     );
   }
 }
+
 

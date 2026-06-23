@@ -28,7 +28,7 @@ class _PanditProfileScreenState extends ConsumerState<PanditProfileScreen> {
           'Experienced Pandit Ji available for Puja, Kundali, Marriage, Vastu and more.',
     );
     _phoneController =
-        TextEditingController(text: user?.phone ?? '+91 98765 43210');
+        TextEditingController(text: user?.phone ?? '+91 7861908681');
   }
 
   @override
@@ -73,7 +73,7 @@ class _PanditProfileScreenState extends ConsumerState<PanditProfileScreen> {
                     ),
                     child: const Icon(
                       Icons.self_improvement,
-                      color: Colors.white,
+                      color: AppColors.textSecondary,
                       size: 40,
                     ),
                   ),
@@ -105,7 +105,7 @@ class _PanditProfileScreenState extends ConsumerState<PanditProfileScreen> {
                 Text(
                   'Note: This profile is editable in UI only.\nChanges are not persisted beyond app runtime.',
                   style: textTheme.bodySmall?.copyWith(
-                    color: Colors.white60,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -116,4 +116,6 @@ class _PanditProfileScreenState extends ConsumerState<PanditProfileScreen> {
     );
   }
 }
+
+
 

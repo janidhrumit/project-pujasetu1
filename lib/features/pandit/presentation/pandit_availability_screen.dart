@@ -19,6 +19,7 @@ class _PanditAvailabilityScreenState extends State<PanditAvailabilityScreen> {
   void initState() {
     super.initState();
     _slots = [
+
       for (final day in const [
         'Monday',
         'Tuesday',
@@ -43,6 +44,7 @@ class _PanditAvailabilityScreenState extends State<PanditAvailabilityScreen> {
     return SpiritualGradientBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
+
         appBar: AppBar(
           title: const Text('My Availability'),
         ),
@@ -56,7 +58,6 @@ class _PanditAvailabilityScreenState extends State<PanditAvailabilityScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
                 color: AppColors.cardDark.withValues(alpha: 0.95),
-
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
@@ -65,17 +66,27 @@ class _PanditAvailabilityScreenState extends State<PanditAvailabilityScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // Text(
+                        //   slot.day,
+                        //   style: textTheme.bodyMedium?.copyWith(
+                        //     fontWeight: FontWeight.w600,
+                        //   ),
+                        // ),
+
                         Text(
                           slot.day,
-                          style: textTheme.bodyMedium?.copyWith(
+                          style: const TextStyle(
+                            color: AppColors.textSecondary, // ya koi bhi color
+                            // fontSize: 16,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
+
                         const SizedBox(height: 4),
                         Text(
                           slot.timeRange,
                           style: textTheme.bodySmall?.copyWith(
-                            color: Colors.white70,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -99,4 +110,5 @@ class _PanditAvailabilityScreenState extends State<PanditAvailabilityScreen> {
     );
   }
 }
+
 

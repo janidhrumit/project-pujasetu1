@@ -63,7 +63,7 @@ class PanditDashboardScreen extends ConsumerWidget {
                     "Namaste Pandit Ji 🙏",
                     style: TextStyle(
                       fontSize: 20,
-                      color: Colors.white,
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -72,7 +72,7 @@ class PanditDashboardScreen extends ConsumerWidget {
                   Text(
                     'Here is a quick overview of your bookings.',
                     style: textTheme.bodyMedium
-                        ?.copyWith(color: Colors.white70),
+                        ?.copyWith(color: AppColors.textSecondary),
                   ),
 
                   const SizedBox(height: 20),
@@ -218,7 +218,7 @@ class _SummaryCard extends StatelessWidget {
           Text(
             title,
             style: textTheme.bodySmall
-                ?.copyWith(color: Colors.white70),
+                ?.copyWith(color: AppColors.textSecondary),
           ),
         ],
       ),
@@ -267,7 +267,7 @@ class _PanditAddressCard extends StatelessWidget {
                 Text(
                   '$city, $state',
                   style: textTheme.bodySmall
-                      ?.copyWith(color: Colors.white70),
+                      ?.copyWith(color: AppColors.textSecondary),
                 ),
               ],
             ),
@@ -314,3 +314,5 @@ class _QuickActionChip extends StatelessWidget {
     );
   }
 }
+
+

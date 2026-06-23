@@ -27,7 +27,7 @@ class PanditBookedAppointmentsScreen extends ConsumerWidget {
                 child: Text(
                   'No appointments yet.\nNew bookings will appear here.',
                   style: textTheme.bodyMedium?.copyWith(
-                    color: Colors.white70,
+                    color: AppColors.textSecondary,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -97,28 +97,28 @@ class _PanditBookingCard extends StatelessWidget {
           Text(
             '${booking.dateTime.day}/${booking.dateTime.month}/${booking.dateTime.year} • ${booking.dateTime.hour.toString().padLeft(2, '0')}:${booking.dateTime.minute.toString().padLeft(2, '0')}',
             style: textTheme.bodySmall?.copyWith(
-              color: Colors.white70,
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             'Client Phone: ${booking.clientPhone}',
             style: textTheme.bodySmall?.copyWith(
-              color: Colors.white70,
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             'Pandit Phone: ${booking.pandit.phone}',
             style: textTheme.bodySmall?.copyWith(
-              color: Colors.white70,
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             'Address: ${booking.address}',
             style: textTheme.bodySmall?.copyWith(
-              color: Colors.white70,
+              color: AppColors.textSecondary,
             ),
           ),
           if (booking.messageForPandit != null) ...[
@@ -126,7 +126,7 @@ class _PanditBookingCard extends StatelessWidget {
             Text(
               'Message: ${booking.messageForPandit}',
               style: textTheme.bodySmall?.copyWith(
-                color: Colors.white70,
+                color: AppColors.textSecondary,
               ),
             ),
           ],
@@ -154,4 +154,5 @@ class _PanditBookingCard extends StatelessWidget {
     );
   }
 }
+
 

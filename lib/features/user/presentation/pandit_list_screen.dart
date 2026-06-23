@@ -13,96 +13,46 @@ class PanditListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final panditsAsync = ref.watch(panditListProvider);
-    final textTheme = Theme.of(context).textTheme;
 
-    Future<void> editPandit(String panditId, String currentName) async {
-      final nameController = TextEditingController(text: currentName);
-      String selectedPhoto = 'assets/images/pandit1.png';
+    Future<void> editPandit(String id, String name, String photo) async {
+      final nameController = TextEditingController(text: name);
+      String selectedPhoto = photo;
 
       final result = await showModalBottomSheet<bool>(
         context: context,
-        backgroundColor: Colors.transparent,
         isScrollControlled: true,
-        builder: (context) {
-          return Container(
-            padding: EdgeInsets.only(
-              left: 16,
-              right: 16,
-              top: 16,
-              bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-            ),
-            decoration: BoxDecoration(
-              color: AppColors.cardDark.withOpacity(0.98),
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(24),
-              ),
-            ),
-            child: StatefulBuilder(
-              builder: (context, setSheetState) {
-                return Column(
+        builder: (_) {
+          return StatefulBuilder(
+            builder: (_, setSheetState) {
+              return Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Edit Pandit',
-                      style: textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: nameController,
-                      decoration: const InputDecoration(
-                        labelText: 'Pandit Name',
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownButtonFormField<String>(
+                    TextField(controller: nameController),
+
+                    DropdownButton<String>(
                       value: selectedPhoto,
-                      decoration: const InputDecoration(
-                        labelText: 'Profile Photo (dummy)',
-                      ),
                       items: const [
                         DropdownMenuItem(
-                          value: 'assets/images/pandit1.png',
-                          child: Text('pandit1.png'),
-                        ),
+                            value: 'assets/images/pandit1.png',
+                            child: Text('pandit1')),
                         DropdownMenuItem(
-                          value: 'assets/images/pandit2.png',
-                          child: Text('pandit2.png'),
-                        ),
-                        DropdownMenuItem(
-                          value: 'assets/images/pandit3.png',
-                          child: Text('pandit3.png'),
-                        ),
+                            value: 'assets/images/pandit2.png',
+                            child: Text('pandit2')),
                       ],
-                      onChanged: (value) {
-                        if (value == null) return;
-                        setSheetState(() => selectedPhoto = value);
-                      },
+                      onChanged: (v) =>
+                          setSheetState(() => selectedPhoto = v!),
                     ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: () => Navigator.pop(context, false),
-                            child: const Text('Cancel'),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: ElevatedButton(
-                            onPressed: () => Navigator.pop(context, true),
-                            child: const Text('Save'),
-                          ),
-                        ),
-                      ],
-                    ),
+
+                    ElevatedButton(
+                      onPressed: () => Navigator.pop(context, true),
+                      child: const Text('Save'),
+                    )
                   ],
-                );
-              },
-            ),
+                ),
+              );
+            },
           );
         },
       );
@@ -110,124 +60,53 @@ class PanditListScreen extends ConsumerWidget {
       if (result != true) return;
 
       await ref.read(panditServiceProvider).updatePanditDisplay(
-            id: panditId,
-            name: nameController.text.trim().isEmpty
-                ? currentName
-                : nameController.text.trim(),
-            photoAsset: selectedPhoto,
-          );
+        id: id,
+        name: nameController.text,
+        photoAsset: selectedPhoto,
+      );
+
       ref.invalidate(panditListProvider);
     }
 
     return SpiritualGradientBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          title: const Text('Pandits'),
-        ),
+        appBar: AppBar(title: const Text('Pandits')),
         body: panditsAsync.when(
-          data: (pandits) {
-            return ListView.builder(
-              padding: const EdgeInsets.all(20),
-              itemCount: pandits.length,
-              itemBuilder: (_, index) {
-                final pandit = pandits[index];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 14),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: AppColors.cardDark.withOpacity(0.9),
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.35),
-                        blurRadius: 14,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: Image.asset(
-                          pandit.photoAsset,
-                          height: 64,
-                          width: 64,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) {
-                            return Container(
-                              height: 64,
-                              width: 64,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                gradient: const LinearGradient(
-                                  colors: [AppColors.saffron, AppColors.deepRed],
-                                ),
-                              ),
-                              child: const Icon(
-                                Icons.self_improvement,
-                                color: Colors.white,
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              pandit.name,
-                              style: textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              pandit.services.join(' • '),
-                              style: textTheme.bodySmall?.copyWith(
-                                color: Colors.white70,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: 'Edit',
-                        onPressed: () => editPandit(pandit.id, pandit.name),
-                        icon: const Icon(
-                          Icons.edit_outlined,
-                          color: Colors.white70,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () => context.push(
-                          AppRoutes.panditDetail,
-                          extra: pandit,
-                        ),
-                        child: const Text('View Profile'),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            );
-          },
-          loading: () =>
-              const Center(child: CircularProgressIndicator.adaptive()),
-          error: (e, st) => Center(
-            child: Text(
-              'Failed to load Pandits',
-              style: textTheme.bodyMedium?.copyWith(
-                color: Colors.redAccent,
-              ),
-            ),
+          data: (pandits) => ListView.builder(
+            padding: const EdgeInsets.all(20),
+            itemCount: pandits.length,
+            itemBuilder: (_, i) {
+              final p = pandits[i];
+
+              return ListTile(
+                leading: Image.asset(p.photoAsset, width: 50),
+                title: Text(p.name),
+                subtitle: Text(p.services.join(', ')),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.edit),
+                      onPressed: () =>
+                          editPandit(p.id, p.name, p.photoAsset),
+                    ),
+                    TextButton(
+                      onPressed: () =>
+                          context.push(AppRoutes.panditDetail, extra: p),
+                      child: const Text('View'),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
+          loading: () =>
+          const Center(child: CircularProgressIndicator()),
+          error: (_, __) =>
+          const Center(child: Text('Error loading')),
         ),
       ),
     );
   }
 }
-

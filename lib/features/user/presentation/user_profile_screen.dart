@@ -44,7 +44,7 @@ class UserProfileScreen extends ConsumerWidget {
                       ),
                       child: const Icon(
                         Icons.person,
-                        color: Colors.white,
+                        color: AppColors.textSecondary,
                         size: 34,
                       ),
                     ),
@@ -62,7 +62,7 @@ class UserProfileScreen extends ConsumerWidget {
                         Text(
                           user?.email ?? '',
                           style: textTheme.bodySmall?.copyWith(
-                            color: Colors.white70,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -85,7 +85,7 @@ class UserProfileScreen extends ConsumerWidget {
                   child: Text(
                     'Profile is dynamic only in this demo.\nChanges will not persist after app restart.',
                     style: textTheme.bodySmall?.copyWith(
-                      color: Colors.white60,
+                      color: AppColors.textSecondary,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -117,7 +117,7 @@ class _InfoRow extends StatelessWidget {
         Text(
           label,
           style: textTheme.bodyMedium?.copyWith(
-            color: Colors.white70,
+            color: AppColors.textSecondary,
           ),
         ),
         const SizedBox(width: 12),
@@ -129,4 +129,6 @@ class _InfoRow extends StatelessWidget {
     );
   }
 }
+
+
 
