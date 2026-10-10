@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/spiritual_gradient_background.dart';
 import '../../../theme/app_theme.dart';
 import '../../user/providers/user_providers.dart';
+import '../../../core/constants/app_routes.dart';
 
 class AdminPanelScreen extends ConsumerWidget {
   const AdminPanelScreen({super.key});
@@ -11,8 +13,7 @@ class AdminPanelScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final panditsAsync = ref.watch(panditListProvider);
-    final bookingsService = ref.watch(bookingServiceProvider);
-    final bookings = bookingsService.allBookings;
+    final bookingsAsync = ref.watch(allBookingsProvider);
     final textTheme = Theme.of(context).textTheme;
 
     return SpiritualGradientBackground(
@@ -20,6 +21,11 @@ class AdminPanelScreen extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         appBar: AppBar(
           title: const Text('Admin Panel (Demo)'),
+        ),
+        floatingActionButton: FloatingActionButton(
+          backgroundColor: AppColors.saffron,
+          onPressed: () => context.push(AppRoutes.addPandit),
+          child: const Icon(Icons.add, color: Colors.black),
         ),
         body: Padding(
           padding: const EdgeInsets.all(20),
@@ -41,13 +47,28 @@ class AdminPanelScreen extends ConsumerWidget {
                       'Overview',
                       style: textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      'Total bookings (runtime): ${bookings.length}',
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textSecondary,
+                    bookingsAsync.when(
+                      data: (bookings) => Text(
+                        'Total bookings: ${bookings.length}',
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      loading: () => Text(
+                        'Total bookings: Loading...',
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      error: (err, _) => Text(
+                        'Total bookings: Error',
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: Colors.redAccent,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -62,9 +83,10 @@ class AdminPanelScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 14),
               Text(
-                'All Pandits (Dummy API)',
+                'All Pandits',
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
+                  color: Colors.white,
                 ),
               ),
               const SizedBox(height: 10),
@@ -79,7 +101,7 @@ class AdminPanelScreen extends ConsumerWidget {
                         return Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: AppColors.cardDark.withOpacity(0.92),
+                            color: AppColors.cardDark.withValues(alpha: 0.92),
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Row(
@@ -107,6 +129,7 @@ class AdminPanelScreen extends ConsumerWidget {
                                       p.name,
                                       style: textTheme.bodyMedium?.copyWith(
                                         fontWeight: FontWeight.w700,
+                                        color: Colors.white70,
                                       ),
                                     ),
                                     const SizedBox(height: 2),

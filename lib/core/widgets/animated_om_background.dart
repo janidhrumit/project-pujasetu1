@@ -65,7 +65,7 @@ class _AnimatedOmBackgroundState extends State<AnimatedOmBackground>
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        AppColors.saffron.withOpacity(0.4),
+                        AppColors.saffron.withValues(alpha: 0.4),
                         Colors.transparent,
                       ],
                     ),
@@ -73,7 +73,7 @@ class _AnimatedOmBackgroundState extends State<AnimatedOmBackground>
                   child: Text(
                     'ॐ',
                     style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                          color: AppColors.gold.withOpacity(0.9),
+                          color: AppColors.gold.withValues(alpha: 0.9),
                           fontWeight: FontWeight.w700,
                         ),
                   ),

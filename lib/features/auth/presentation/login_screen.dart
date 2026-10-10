@@ -73,7 +73,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return SpiritualGradientBackground(
       child: Stack(
         children: [
-          /// 🌟 Top Right Aura (SAFE – no negative margin)
+          /// 🌟 Top Right Aura
           Positioned.fill(
             child: IgnorePointer(
               child: Align(
@@ -82,13 +82,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   offset: const Offset(40, 0),
                   child: Container(
                     margin: const EdgeInsets.only(top: 80),
-                    height: 200,
-                    width: 200,
+                    height: 220,
+                    width: 220,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          AppColors.saffron.withOpacity(0.3),
+                          AppColors.saffron.withValues(alpha: 0.3),
                           Colors.transparent,
                         ],
                       ),
@@ -99,7 +99,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ),
           ),
 
-          /// 🌟 Bottom Left Aura (SAFE – no negative margin)
+          /// 🌟 Bottom Left Aura
           Positioned.fill(
             child: IgnorePointer(
               child: Align(
@@ -107,13 +107,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Transform.translate(
                   offset: const Offset(-20, 40),
                   child: Container(
-                    height: 220,
-                    width: 220,
+                    height: 240,
+                    width: 240,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          AppColors.deepRed.withOpacity(0.35),
+                          AppColors.deepRed.withValues(alpha: 0.35),
                           Colors.transparent,
                         ],
                       ),
@@ -132,20 +132,60 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             backgroundColor: Colors.transparent,
             appBar: AppBar(
               backgroundColor: Colors.transparent,
-              title: const Text('Login'),
+              elevation: 0,
+              centerTitle: true,
+              title: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: const [
+                  Text(
+                    'LOGIN',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 2,
+                    ),
+                  ),
+                ],
+              ),
             ),
             body: SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 8),
+                  Center(
+                    child: Container(
+                      height: 90,
+                      width: 90,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.saffron.withValues(alpha: 0.4),
+                            blurRadius: 16,
+                            spreadRadius: 2,
+                          ),
+                        ],
+                      ),
+                      child: ClipOval(
+                        child: Image.asset(
+                          'assets/images/app_logo.png',
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                    ),
+                  ),
                   Text(
                     selectedRole == UserRole.pandit
                         ? 'Namaste Pandit Ji'
                         : 'Namaste Devotee',
                     style: textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -163,6 +203,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       children: [
                         TextFormField(
                           controller: _emailController,
+                          style: const TextStyle(color: Colors.white70),
                           keyboardType: TextInputType.emailAddress,
                           decoration: const InputDecoration(
                             labelText: 'Email',
@@ -183,6 +224,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         const SizedBox(height: 16),
                         TextFormField(
                           controller: _passwordController,
+                          style: const TextStyle(color: Colors.white70),
                           obscureText: true,
                           decoration: const InputDecoration(
                             labelText: 'Password',
@@ -222,7 +264,101 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           label: 'Login',
                           isLoading: authState.isLoading,
                           onPressed: _handleLogin,
+
                         ),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Divider(
+                                color: AppColors.border.withValues(alpha: 0.5),
+                                thickness: 1,
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Text(
+                                'OR',
+                                style: TextStyle(
+                                  color: AppColors.textHint,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Divider(
+                                color: AppColors.border.withValues(alpha: 0.5),
+                                thickness: 1,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: authState.isLoading ? null : () async {
+                              final selectedRole = ref.read(selectedRoleProvider) ?? UserRole.user;
+                              final role = await ref.read(authControllerProvider.notifier).loginWithGoogle(
+                                selectedRole: selectedRole,
+                              );
+                              if (!mounted) return;
+                              if (role == null) return;
+                              
+                              if (role == UserRole.user) {
+                                context.go(AppRoutes.userHome);
+                              } else {
+                                context.go(AppRoutes.panditDashboard);
+                              }
+                            },
+                            style: OutlinedButton.styleFrom(
+                              side: BorderSide(
+                                color: AppColors.border,
+                                width: 1.5,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 14),
+                              backgroundColor: AppColors.muted.withValues(alpha: 0.5),
+                            ),
+                            icon: Icon(
+                              Icons.login,
+                              color: AppColors.secondary,
+                              size: 20,
+                            ),
+                            label: Text(
+                              'Sign in with Google',
+                              style: TextStyle(
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        if (selectedRole == UserRole.pandit)
+                          TextButton(
+                            onPressed: () => context.push(AppRoutes.addPandit),
+                            child: const Text(
+                              'New Pandit? Register Profile here',
+                              style: TextStyle(
+                                color: AppColors.saffron,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          )
+                        else
+                          TextButton(
+                            onPressed: () => _showUserRegisterModal(context),
+                            child: const Text(
+                              'New Devotee? Register Profile here',
+                              style: TextStyle(
+                                color: AppColors.saffron,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
@@ -234,5 +370,143 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       ),
     );
   }
+
+  void _showUserRegisterModal(BuildContext context) {
+    final nameController = TextEditingController();
+    final emailController = TextEditingController();
+    final phoneController = TextEditingController();
+    final cityController = TextEditingController(text: 'Bhavnagar');
+    final formKey = GlobalKey<FormState>();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(ctx).viewInsets.bottom,
+          ),
+          child: Container(
+            decoration: BoxDecoration(
+              color: const Color(0xFF1E0E08),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+              border: Border.all(
+                color: AppColors.saffron.withValues(alpha: 0.3),
+                width: 1.5,
+              ),
+            ),
+            padding: const EdgeInsets.all(24),
+            child: Form(
+              key: formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      margin: const EdgeInsets.only(bottom: 16),
+                      decoration: BoxDecoration(
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      const Icon(Icons.person_add_alt_1_rounded, color: AppColors.saffron, size: 28),
+                      const SizedBox(width: 12),
+                      Text(
+                        'New Devotee Registration',
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Fill in your details below to register your profile.',
+                    style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                  ),
+                  const SizedBox(height: 20),
+                  TextFormField(
+                    controller: nameController,
+                    style: const TextStyle(color: Colors.white70),
+                    decoration: const InputDecoration(
+                      labelText: 'Full Name',
+                      hintText: 'Enter your name',
+                      prefixIcon: Icon(Icons.person_outline),
+                    ),
+                    validator: (val) => val == null || val.trim().isEmpty ? 'Please enter name' : null,
+                  ),
+                  const SizedBox(height: 14),
+                  TextFormField(
+                    controller: emailController,
+                    style: const TextStyle(color: Colors.white70),
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: const InputDecoration(
+                      labelText: 'Email Address',
+                      hintText: 'Enter email',
+                      prefixIcon: Icon(Icons.email_outlined),
+                    ),
+                    validator: (val) => val == null || !val.contains('@') ? 'Please enter valid email' : null,
+                  ),
+                  const SizedBox(height: 14),
+                  TextFormField(
+                    controller: phoneController,
+                    style: const TextStyle(color: Colors.white70),
+                    keyboardType: TextInputType.phone,
+                    decoration: const InputDecoration(
+                      labelText: 'Phone Number',
+                      hintText: 'Enter phone number',
+                      prefixIcon: Icon(Icons.phone_outlined),
+                    ),
+                    validator: (val) => val == null || val.trim().isEmpty ? 'Please enter phone' : null,
+                  ),
+                  const SizedBox(height: 14),
+                  TextFormField(
+                    controller: cityController,
+                    style: const TextStyle(color: Colors.white70),
+                    decoration: const InputDecoration(
+                      labelText: 'City',
+                      hintText: 'Enter your city',
+                      prefixIcon: Icon(Icons.location_city_outlined),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  PrimaryButton(
+                    label: 'Register & Continue',
+                    onPressed: () async {
+                      if (!formKey.currentState!.validate()) return;
+                      Navigator.pop(ctx);
+                      final role = await ref.read(authControllerProvider.notifier).registerUser(
+                        name: nameController.text,
+                        email: emailController.text,
+                        phone: phoneController.text,
+                        city: cityController.text,
+                      );
+                      if (!mounted) return;
+                      if (role != null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Devotee profile registered successfully!')),
+                        );
+                        context.go(AppRoutes.userHome);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
+
 

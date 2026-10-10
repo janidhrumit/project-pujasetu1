@@ -53,38 +53,31 @@ class _SplashScreenState extends State<SplashScreen>
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               ScaleTransition(
-                scale: Tween<double>(begin: 0.9, end: 1.05).animate(
+                scale: Tween<double>(begin: 0.92, end: 1.05).animate(
                   CurvedAnimation(
                     parent: _controller,
                     curve: Curves.easeInOut,
                   ),
                 ),
                 child: Container(
-                  height: 120,
-                  width: 120,
+                  height: 180,
+                  width: 180,
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
+                    color: Colors.white,
                     shape: BoxShape.circle,
-                    gradient: const RadialGradient(
-                      colors: [
-                        AppColors.saffron,
-                        AppColors.deepRed,
-                      ],
-                    ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.saffron.withOpacity(0.7),
-                        blurRadius: 30,
-                        spreadRadius: 4,
+                        color: AppColors.saffron.withValues(alpha: 0.6),
+                        blurRadius: 35,
+                        spreadRadius: 6,
                       ),
                     ],
                   ),
-                  child: Center(
-                    child: Text(
-                      'ॐ',
-                      style: textTheme.displayLarge?.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w800,
-                      ),
+                  child: ClipOval(
+                    child: Image.asset(
+                      'assets/images/app_logo.png',
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),

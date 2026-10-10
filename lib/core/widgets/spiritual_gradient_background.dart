@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../../theme/app_theme.dart';
 
@@ -17,26 +18,30 @@ class SpiritualGradientBackground extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
+        // ── Restored original warm maroon gradient ──
+        // Soft UI Evolution: diagonal direction gives depth without jarring
         Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
               colors: [
-                AppColors.backgroundDark,
-                Color(0xFF2B140C),
-                Color(0xFF3A190D),
+                AppColors.backgroundDark, // #1A0F0A — deep maroon
+                Color(0xFF2B140C),        // warm mid-dark
+                Color(0xFF3A190D),        // slightly lighter base
               ],
+              stops: [0.0, 0.55, 1.0],
             ),
           ),
         ),
-        if (showTempleImage)
+        if (showTempleImage && !kIsWeb)
           ColorFiltered(
             colorFilter: const ColorFilter.mode(
               Colors.black45,
               BlendMode.darken,
             ),
-            child: Image.asset('assets/images/hindu_background.jpg',
+            child: Image.asset(
+              'assets/images/hindu_background.jpg',
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) {
                 // Asset missing? Keep gradient only (no crash).
@@ -49,4 +54,3 @@ class SpiritualGradientBackground extends StatelessWidget {
     );
   }
 }
-

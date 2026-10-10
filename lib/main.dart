@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 import 'package:pujasetu1/core/router/app_router.dart'; // ⭐ MUST
+import 'package:pujasetu1/theme/app_theme.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const ProviderScope(child: MyApp()));
 }
 
@@ -18,9 +25,7 @@ class MyApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false, // ⭐ ADD THIS
       routerConfig: router,
       title: 'Puja Booking App',
-      theme: ThemeData(
-        primarySwatch: Colors.deepOrange,
-      ),
+      theme: buildAppTheme(),
     );
   }
 }

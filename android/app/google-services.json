@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "534389899931",
+    "project_id": "puja-setu-1",
+    "storage_bucket": "puja-setu-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:534389899931:android:d55da272430d6b8588fc3e",
+        "android_client_info": {
+          "package_name": "com.example.pujasetu1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9VJSVKFB2V6b8NFbYit2TuYH14eZFm84"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

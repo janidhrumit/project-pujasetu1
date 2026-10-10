@@ -78,9 +78,9 @@ Make sure you have Flutter installed and configured on your machine. The app is 
 
 - Place Hindu / spiritual background and Pandit images under:
   - `assets/images/hindu_background.jpg`
-  - `assets/images/pandit1.png`
-  - `assets/images/pandit2.png`
-  - `assets/images/pandit3.png`
+  - `assets/images/pandit1.JPG`
+  - `assets/images/pandit2.JPG`
+  - `assets/images/pandit3.JPG`
 
 You can replace these with your own images as long as the paths stay the same (or you update the code and `pubspec.yaml`).
 
