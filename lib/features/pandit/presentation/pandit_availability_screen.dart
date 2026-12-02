@@ -96,40 +96,47 @@ class _PanditAvailabilityScreenState
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.calendar_month,
-                              color: hasBookings ? Colors.redAccent : AppColors.saffron,
-                              size: 22,
-                            ),
-                            const SizedBox(width: 8),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Date: ${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
-                                  ),
+                        Expanded(
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.calendar_month,
+                                color: hasBookings ? Colors.redAccent : AppColors.saffron,
+                                size: 22,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Date: ${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 15,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      hasBookings
+                                          ? '🔴 ${dateBookings.length} Yajman Booking(s) on this date'
+                                          : '🟢 Available / Free for Bookings',
+                                      style: TextStyle(
+                                        color: hasBookings ? Colors.redAccent : Colors.greenAccent,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  hasBookings
-                                      ? '🔴 ${dateBookings.length} Yajman Booking(s) on this date'
-                                      : '🟢 Available / Free for Bookings',
-                                  style: TextStyle(
-                                    color: hasBookings ? Colors.redAccent : Colors.greenAccent,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
+                              ),
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: 8),
                         OutlinedButton(
                           onPressed: _pickDate,
                           style: OutlinedButton.styleFrom(
@@ -256,12 +263,15 @@ class _PanditAvailabilityScreenState
                               children: [
                                 Row(
                                   children: [
-                                    Text(
-                                      timeRange,
-                                      style: TextStyle(
-                                        color: isBookedByYajman ? Colors.redAccent : Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 14,
+                                    Flexible(
+                                      child: Text(
+                                        timeRange,
+                                        style: TextStyle(
+                                          color: isBookedByYajman ? Colors.redAccent : Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 14,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                     const SizedBox(width: 8),
@@ -346,10 +356,14 @@ class _PanditAvailabilityScreenState
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                '🪔 ${booking.service}',
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
+              Expanded(
+                child: Text(
+                  '🪔 ${booking.service}',
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
+              const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(

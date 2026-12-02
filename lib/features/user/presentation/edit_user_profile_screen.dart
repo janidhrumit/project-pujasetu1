@@ -69,10 +69,11 @@ class _EditUserProfileScreenState
       builder: (ctx) {
         return Padding(
           padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               const Row(
                 children: [
                   Icon(Icons.add_a_photo_outlined, color: AppColors.saffron, size: 24),
@@ -189,10 +190,11 @@ class _EditUserProfileScreenState
               const SizedBox(height: 12),
             ],
           ),
-        );
-      },
-    );
-  }
+        ),
+      );
+    },
+  );
+}
 
   void _takePhotoFromCamera() {
     setState(() {
@@ -202,11 +204,13 @@ class _EditUserProfileScreenState
       const SnackBar(
         backgroundColor: AppColors.saffron,
         behavior: SnackBarBehavior.floating,
-        content: Row(
+        content: const Row(
           children: [
             Icon(Icons.camera_alt, color: Colors.white),
             SizedBox(width: 10),
-            Text('Photo captured from camera!', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            Expanded(
+              child: Text('Photo captured from camera!', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold), overflow: TextOverflow.ellipsis),
+            ),
           ],
         ),
       ),
@@ -228,17 +232,20 @@ class _EditUserProfileScreenState
         ];
         return Padding(
           padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Row(
-                children: [
-                  Icon(Icons.photo_library, color: AppColors.gold, size: 24),
-                  SizedBox(width: 10),
-                  Text('Select from Photo Album', style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold)),
-                ],
-              ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.photo_library, color: AppColors.gold, size: 24),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text('Select from Photo Album', style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold), overflow: TextOverflow.ellipsis),
+                    ),
+                  ],
+                ),
               const SizedBox(height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -278,10 +285,11 @@ class _EditUserProfileScreenState
               const SizedBox(height: 16),
             ],
           ),
-        );
-      },
-    );
-  }
+        ),
+      );
+    },
+  );
+}
 
   Future<void> _saveChanges() async {
     if (!_formKey.currentState!.validate()) return;

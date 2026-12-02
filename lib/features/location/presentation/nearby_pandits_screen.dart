@@ -316,19 +316,26 @@ class _PanditDistanceCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     // Distance indicator & Travel time
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        const Icon(Icons.near_me, color: Colors.greenAccent, size: 14),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${match.formattedDistance} • ${match.formattedTravelTime}',
-                          style: const TextStyle(
-                            color: Colors.greenAccent,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12.5,
-                          ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.near_me, color: Colors.greenAccent, size: 14),
+                            const SizedBox(width: 4),
+                            Text(
+                              '${match.formattedDistance} • ${match.formattedTravelTime}',
+                              style: const TextStyle(
+                                color: Colors.greenAccent,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12.5,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: 8),
                         if (pandit.isAvailable)
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),

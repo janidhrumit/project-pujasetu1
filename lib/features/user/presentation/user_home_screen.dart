@@ -67,10 +67,11 @@ class _UserHomeScreenState extends ConsumerState<UserHomeScreen> {
             top: 20,
             bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               const Row(
                 children: [
                   Icon(Icons.add_circle_outline, color: AppColors.saffron, size: 28),
@@ -127,6 +128,7 @@ class _UserHomeScreenState extends ConsumerState<UserHomeScreen> {
               ),
             ],
           ),
+        ),
         );
       },
     );

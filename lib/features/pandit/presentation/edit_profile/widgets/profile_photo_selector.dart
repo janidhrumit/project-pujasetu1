@@ -21,10 +21,11 @@ class ProfilePhotoSelector extends StatelessWidget {
       builder: (ctx) {
         return Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               Center(
                 child: Container(
                   width: 40,
@@ -177,6 +178,7 @@ class ProfilePhotoSelector extends StatelessWidget {
               const SizedBox(height: 12),
             ],
           ),
+        ),
         );
       },
     );
@@ -198,46 +200,48 @@ class ProfilePhotoSelector extends StatelessWidget {
 
         return Padding(
           padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                'Select Profile Photo',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Select Profile Photo',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: photos.map((path) {
-                  final isSelected = selectedPhoto == path;
-                  return GestureDetector(
-                    onTap: () {
-                      onPhotoChanged(path);
-                      Navigator.pop(ctx);
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: isSelected
-                              ? AppColors.gold
-                              : Colors.transparent,
-                          width: 3,
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: photos.map((path) {
+                    final isSelected = selectedPhoto == path;
+                    return GestureDetector(
+                      onTap: () {
+                        onPhotoChanged(path);
+                        Navigator.pop(ctx);
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: isSelected
+                                ? AppColors.gold
+                                : Colors.transparent,
+                            width: 3,
+                          ),
+                        ),
+                        child: CircleAvatar(
+                          radius: 36,
+                          backgroundImage: AssetImage(path),
                         ),
                       ),
-                      child: CircleAvatar(
-                        radius: 36,
-                        backgroundImage: AssetImage(path),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ],
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
           ),
         );
       },

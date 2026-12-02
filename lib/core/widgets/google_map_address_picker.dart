@@ -12,7 +12,7 @@ import '../../theme/app_theme.dart';
 /// Features:
 /// 1. Address input field with search button (supports cross-platform HTTP geocoding).
 /// 2. Latitude & Longitude display fields positioned prominently ABOVE the map.
-/// 3. Interactive Map widget displaying pin marker & fallback preview card.
+/// 3. Interactive Map widgeantit displaying pin marker & fallback preview card.
 /// 4. "Use My Current Location" GPS auto-fill button.
 class GoogleMapAddressPicker extends StatefulWidget {
   final TextEditingController addressController;

@@ -87,16 +87,22 @@ class _PanchangDetailScreenState extends ConsumerState<PanchangDetailScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.today, color: AppColors.saffron, size: 22),
-                        const SizedBox(width: 8),
-                        Text(
-                          '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
-                        ),
-                      ],
+                    Expanded(
+                      child: Row(
+                        children: [
+                          const Icon(Icons.today, color: AppColors.saffron, size: 22),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
+                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     OutlinedButton.icon(
                       onPressed: _pickDate,
                       icon: const Icon(Icons.calendar_month, size: 16, color: AppColors.saffron),
@@ -229,26 +235,32 @@ class _PanchangDetailScreenState extends ConsumerState<PanchangDetailScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: badgeColor.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(8),
+          Expanded(
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: badgeColor.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    translatedName,
+                    style: TextStyle(color: badgeColor, fontWeight: FontWeight.bold, fontSize: 13),
+                  ),
                 ),
-                child: Text(
-                  translatedName,
-                  style: TextStyle(color: badgeColor, fontWeight: FontWeight.bold, fontSize: 13),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '($translatedPlanet)',
+                    style: const TextStyle(color: Colors.white54, fontSize: 12),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                '($translatedPlanet)',
-                style: const TextStyle(color: Colors.white54, fontSize: 12),
-              ),
-            ],
+              ],
+            ),
           ),
+          const SizedBox(width: 8),
           Text(
             slot.timeRange,
             style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 12),

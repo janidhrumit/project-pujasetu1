@@ -393,12 +393,15 @@ class _PanditBookedAppointmentsScreenState
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        '${months[day.month - 1]} ${day.year}',
-                        style: const TextStyle(
-                          color: AppColors.gold,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
+                      Flexible(
+                        child: Text(
+                          '${months[day.month - 1]} ${day.year}',
+                          style: const TextStyle(
+                            color: AppColors.gold,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -493,11 +496,12 @@ class _PanditBookedAppointmentsScreenState
           builder: (context, setModalState) {
             return Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Modal Handle
-                  Container(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Modal Handle
+                    Container(
                     width: 40,
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
@@ -511,20 +515,25 @@ class _PanditBookedAppointmentsScreenState
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Row(
-                        children: [
-                          Icon(Icons.calendar_month,
-                              color: AppColors.gold, size: 20),
-                          SizedBox(width: 8),
-                          Text(
-                            'Choose Month & Year',
-                            style: TextStyle(
-                              color: AppColors.gold,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
+                      Expanded(
+                        child: Row(
+                          children: [
+                            const Icon(Icons.calendar_month,
+                                color: AppColors.gold, size: 20),
+                            const SizedBox(width: 8),
+                            const Flexible(
+                              child: Text(
+                                'Choose Month & Year',
+                                style: TextStyle(
+                                  color: AppColors.gold,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       IconButton(
                         icon: const Icon(Icons.close,
@@ -673,26 +682,26 @@ class _PanditBookedAppointmentsScreenState
                   ),
                 ],
               ),
-            );
-          },
-        );
-      },
-    );
-  }
+            ),
+          );
+        },
+      );
+    },
+  );
+}
 
   /// ═══════════ LEGEND ROW ═══════════
   Widget _buildLegendRow(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 14,
+        runSpacing: 6,
         children: [
           _legendDot(Colors.greenAccent, 'Confirmed'),
-          const SizedBox(width: 14),
           _legendDot(Colors.orangeAccent, 'Pending'),
-          const SizedBox(width: 14),
           _legendDot(Colors.redAccent, 'Cancelled'),
-          const SizedBox(width: 14),
           _legendDot(Colors.purpleAccent, 'Transferred'),
         ],
       ),
@@ -819,9 +828,10 @@ class _PanditBookingCard extends ConsumerWidget {
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
               Container(
                 width: 40,
                 height: 4,
@@ -880,6 +890,7 @@ class _PanditBookingCard extends ConsumerWidget {
               ),
             ],
           ),
+        ),
         );
       },
     );
@@ -957,6 +968,7 @@ class _PanditBookingCard extends ConsumerWidget {
                     color: statusColor,
                     fontWeight: FontWeight.bold,
                   ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
@@ -1293,6 +1305,7 @@ class _PanditBookingCard extends ConsumerWidget {
                     color: statusColor,
                     fontWeight: FontWeight.bold,
                   ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),

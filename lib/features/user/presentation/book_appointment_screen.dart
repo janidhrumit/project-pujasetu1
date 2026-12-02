@@ -41,6 +41,31 @@ class _BookAppointmentScreenState
 
   List<Booking> _panditBookings = [];
 
+  List<Booking> get _activeBookings {
+    final now = DateTime.now();
+    final todayStart = DateTime(now.year, now.month, now.day);
+
+    return _panditBookings.where((b) {
+      // 1. Exclude cancelled bookings
+      if (b.status == BookingStatus.cancelled) return false;
+
+      // 2. Exclude if transferred away to another pandit
+      if (b.pandit.id != widget.pandit.id) return false;
+
+      // 3. Exclude completed / past dates
+      final bookingDay = DateTime(b.dateTime.year, b.dateTime.month, b.dateTime.day);
+      if (bookingDay.isBefore(todayStart)) return false;
+
+      // 4. If booking date is today, exclude if scheduled puja time is already completed
+      if (bookingDay.isAtSameMomentAs(todayStart) && b.dateTime.isBefore(now)) {
+        return false;
+      }
+
+      return true;
+    }).toList()
+      ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -60,7 +85,7 @@ class _BookAppointmentScreenState
   }
 
   Booking? _getConflictForDate(DateTime dt) {
-    for (final b in _panditBookings) {
+    for (final b in _activeBookings) {
       if (b.dateTime.year == dt.year &&
           b.dateTime.month == dt.month &&
           b.dateTime.day == dt.day) {
@@ -103,6 +128,16 @@ class _BookAppointmentScreenState
       time.minute,
     );
 
+    if (chosenDateTime.isBefore(DateTime.now())) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          backgroundColor: Colors.redAccent,
+          content: Text('🔴 Please select an upcoming date and time.'),
+        ),
+      );
+      return;
+    }
+
     setState(() {
       _selectedDateTime = chosenDateTime;
     });
@@ -126,6 +161,16 @@ class _BookAppointmentScreenState
     if (_selectedService == null || _selectedDateTime == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please select service and date/time')),
+      );
+      return;
+    }
+
+    if (_selectedDateTime!.isBefore(DateTime.now())) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          backgroundColor: Colors.redAccent,
+          content: Text('🔴 Cannot book for a past date or time. Please select an upcoming date and time.'),
+        ),
       );
       return;
     }
@@ -329,52 +374,64 @@ class _BookAppointmentScreenState
                   ),
                 ],
 
-                if (_panditBookings.isNotEmpty) ...[
-                  const SizedBox(height: 14),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.redAccent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.redAccent.withValues(alpha: 0.4)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Row(
+                Builder(builder: (context) {
+                  final today = DateTime.now();
+                  final todayDate = DateTime(today.year, today.month, today.day);
+                  final futureBookings = _panditBookings.where((b) {
+                    final bookingDate = DateTime(b.dateTime.year, b.dateTime.month, b.dateTime.day);
+                    return !bookingDate.isBefore(todayDate);
+                  }).toList();
+                  if (futureBookings.isEmpty) return const SizedBox.shrink();
+                  return Column(
+                    children: [
+                      const SizedBox(height: 14),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.redAccent.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: Colors.redAccent.withValues(alpha: 0.4)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(Icons.event_busy, color: Colors.redAccent, size: 18),
-                            SizedBox(width: 8),
-                            Text(
-                              'Pandit Already Booked on These Dates:',
-                              style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold, fontSize: 13),
+                            const Row(
+                              children: [
+                                Icon(Icons.event_busy, color: Colors.redAccent, size: 18),
+                                SizedBox(width: 8),
+                                Text(
+                                  'Pandit Already Booked on These Dates:',
+                                  style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold, fontSize: 13),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              children: futureBookings.map((b) {
+                                return Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                  decoration: BoxDecoration(
+                                    color: Colors.redAccent.withValues(alpha: 0.25),
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(color: Colors.redAccent.withValues(alpha: 0.5)),
+                                  ),
+                                  child: Text(
+                                    '🚫 ${b.dateTime.day}/${b.dateTime.month}/${b.dateTime.year} (${b.service})',
+                                    style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.bold),
+                                  ),
+                                );
+                              }).toList(),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: _panditBookings.map((b) {
-                            return Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                              decoration: BoxDecoration(
-                                color: Colors.redAccent.withValues(alpha: 0.25),
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: Colors.redAccent.withValues(alpha: 0.5)),
-                              ),
-                              child: Text(
-                                '🚫 ${b.dateTime.day}/${b.dateTime.month}/${b.dateTime.year} (${b.service})',
-                                style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.bold),
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                      ),
+                    ],
+                  );
+                }),
+
 
                 const SizedBox(height: 16),
 

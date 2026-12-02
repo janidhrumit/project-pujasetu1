@@ -113,13 +113,17 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Recent Notifications (${_notifications.length})',
-                            style: textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                          Expanded(
+                            child: Text(
+                              'Recent Notifications (${_notifications.length})',
+                              style: textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
+                          const SizedBox(width: 8),
                           if (_notifications.any((n) => !n.isRead))
                             TextButton.icon(
                               onPressed: () async {

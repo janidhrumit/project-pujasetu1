@@ -92,7 +92,8 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
         color: Color(0xFF1E1E2E),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      child: Column(
+      child: SingleChildScrollView(
+        child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -202,6 +203,7 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
           ),
         ],
       ),
-    );
+    ),
+  );
   }
 }

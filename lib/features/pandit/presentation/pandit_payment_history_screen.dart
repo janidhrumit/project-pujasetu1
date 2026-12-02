@@ -94,13 +94,17 @@ class _PanditPaymentHistoryScreenState extends ConsumerState<PanditPaymentHistor
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  'Total Dakshina Received',
-                                  style: textTheme.titleMedium?.copyWith(
-                                    color: Colors.black87,
-                                    fontWeight: FontWeight.bold,
+                                Expanded(
+                                  child: Text(
+                                    'Total Dakshina Received',
+                                    style: textTheme.titleMedium?.copyWith(
+                                      color: Colors.black87,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
+                                const SizedBox(width: 8),
                                 Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
@@ -218,7 +222,8 @@ class _PanditPaymentHistoryScreenState extends ConsumerState<PanditPaymentHistor
 
         return Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(
+          child: SingleChildScrollView(
+            child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -236,13 +241,17 @@ class _PanditPaymentHistoryScreenState extends ConsumerState<PanditPaymentHistor
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Dakshina Received Statement',
+                  Expanded(
+                    child: Text(
+                      'Dakshina Received Statement',
+                      overflow: TextOverflow.ellipsis,
                     style: textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: AppColors.gold,
                     ),
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
@@ -273,13 +282,17 @@ class _PanditPaymentHistoryScreenState extends ConsumerState<PanditPaymentHistor
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Total Dakshina Received',
-                    style: textTheme.titleMedium?.copyWith(
-                      color: Colors.white70,
-                      fontWeight: FontWeight.bold,
+                  Flexible(
+                    child: Text(
+                      'Total Dakshina Received',
+                      style: textTheme.titleMedium?.copyWith(
+                        color: Colors.white70,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     '₹${payment.amount.toStringAsFixed(0)}',
                     style: textTheme.titleLarge?.copyWith(
@@ -306,6 +319,7 @@ class _PanditPaymentHistoryScreenState extends ConsumerState<PanditPaymentHistor
               ),
             ],
           ),
+        ),
         );
       },
     );
@@ -385,11 +399,14 @@ class _PanditPaymentTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      Text(
-                        dateStr,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
-                          fontSize: 11,
+                      Flexible(
+                        child: Text(
+                          dateStr,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: AppColors.textSecondary,
+                            fontSize: 11,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 8),

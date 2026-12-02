@@ -49,10 +49,11 @@ class _PanditListScreenState extends ConsumerState<PanditListScreen> {
             builder: (_, setSheetState) {
               return Padding(
                 padding: const EdgeInsets.all(20),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextField(controller: nameController),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextField(controller: nameController),
 
                     Column(
                       children: [
@@ -93,6 +94,7 @@ class _PanditListScreenState extends ConsumerState<PanditListScreen> {
                     )
                   ],
                 ),
+              ),
               );
             },
           );

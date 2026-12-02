@@ -34,20 +34,26 @@ class ServicesDakshinaEditor extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  const Icon(Icons.design_services,
-                      color: AppColors.gold, size: 20),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Services & Pandit Dakshina (${services.length})',
-                    style: textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.gold,
+              Expanded(
+                child: Row(
+                  children: [
+                    const Icon(Icons.design_services,
+                        color: AppColors.gold, size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Services & Pandit Dakshina (${services.length})',
+                        style: textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.gold,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               InkWell(
                 onTap: onAddService,
                 borderRadius: BorderRadius.circular(12),

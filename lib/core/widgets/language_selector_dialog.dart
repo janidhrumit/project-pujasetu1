@@ -31,32 +31,36 @@ class LanguageSelectorDialog extends ConsumerWidget {
         color: Color(0xFF1E1E2E),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.white24,
-                borderRadius: BorderRadius.circular(2),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.white24,
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
 
-          Row(
-            children: const [
-              Icon(Icons.language, color: Colors.orangeAccent, size: 22),
-              SizedBox(width: 8),
-              Text(
-                'Select Application Language / भाषा चुनें',
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
-              ),
-            ],
-          ),
+            const Row(
+              children: [
+                Icon(Icons.language, color: Colors.orangeAccent, size: 22),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Select Application Language / भाषा चुनें',
+                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
 
           const SizedBox(height: 16),
 
@@ -101,6 +105,7 @@ class LanguageSelectorDialog extends ConsumerWidget {
           }),
         ],
       ),
-    );
+    ),
+  );
   }
 }

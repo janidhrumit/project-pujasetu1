@@ -48,13 +48,17 @@ class PaymentSummaryHeader extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Total Sacred Dakshina Offered',
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: Colors.white70,
-                      fontWeight: FontWeight.w600,
+                  Expanded(
+                    child: Text(
+                      'Total Sacred Dakshina Offered',
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: Colors.white70,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  const SizedBox(width: 8),
                   const Icon(Icons.temple_hindu, color: Colors.white70, size: 22),
                 ],
               ),

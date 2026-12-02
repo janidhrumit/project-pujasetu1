@@ -104,11 +104,12 @@ class _EditPanditProfileScreenState
                 style: TextStyle(color: Colors.white, fontSize: 16)),
           ],
         ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: serviceTextController,
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: serviceTextController,
               autofocus: true,
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
@@ -144,6 +145,7 @@ class _EditPanditProfileScreenState
               ),
             ),
           ],
+        ),
         ),
         actions: [
           TextButton(
@@ -363,14 +365,17 @@ class _EditPanditProfileScreenState
               const SnackBar(
                 backgroundColor: AppColors.saffron,
                 behavior: SnackBarBehavior.floating,
-                content: Row(
+                content: const Row(
                   children: [
                     Icon(Icons.check_circle, color: Colors.white),
                     SizedBox(width: 10),
-                    Text(
-                      'Profile & Dakshina updated successfully',
-                      style: TextStyle(
-                          color: Colors.white, fontWeight: FontWeight.bold),
+                    Expanded(
+                      child: Text(
+                        'Profile & Dakshina updated successfully',
+                        style: TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.bold),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ],
                 ),
